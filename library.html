@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>লাইব্রেরি | Read With Shanto</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="library-page">
+    <div class="library-overlay"></div>
+
+    <header class="main-header">
+        <div class="logo">
+            <i class="fas fa-book-open"></i>
+            <h1>Read With <span>Shanto</span></h1>
+        </div>
+        <form id="search-form">
+            <input type="text" id="search-input" placeholder="বই, লেখক বা বিষয় (বাংলা/English)...">
+            <button type="submit"><i class="fas fa-search"></i></button>
+        </form>
+    </header>
+
+    <main class="content-area">
+        <div id="book-container">
+            </div>
+    </main>
+
+    <div class="pagination">
+        <button id="prev-btn" disabled><i class="fas fa-chevron-left"></i> Previous</button>
+        <span id="page-num">Page 1</span>
+        <button id="next-btn">Next <i class="fas fa-chevron-right"></i></button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Read With Shanto | Premium Book Review & Digital Library</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+</head>
+<body>
+    <div class="main-library-bg"></div>
+
+    <nav class="top-nav">
+        <div class="nav-logo">READ WITH <span>SHANTO</span></div>
+        <div class="nav-search">
+            <input type="text" id="main-search-input" list="book-suggestions" placeholder="বই বা লেখকের নাম দিয়ে খুঁজুন..." oninput="getSuggestions()">
+            <datalist id="book-suggestions"></datalist>
+            <button onclick="startSearch()"><i class="fas fa-search"></i></button>
+        </div>
+        <div class="nav-links">
+            <a href="#library-grid">LIBRARY</a>
+            <a href="#request-box">REQUEST REVIEW</a>
+        </div>
+    </nav>
+
+    <header class="hero-section">
+        <div class="hero-left">
+            <div class="badge-new">EST. 2026</div>
+            <h1 class="premium-shanto-title">READ WITH <br><span class="glow-text">SHANTO</span></h1>
+            
+            <div class="highlight-box">
+                <p class="hero-subtitle">
+                    বইয়ের জগতে আপনার বিশ্বস্ত গাইড। সেরা বইয়ের <span class="text-glow">নিরপেক্ষ রিভিউ</span> এবং লক্ষ লক্ষ বৈশ্বিক সংগ্রহের এক অনন্য <span class="text-glow">ডিজিটাল লাইব্রেরি</span>।
+                </p>
+            </div>
+
+            <div class="cta-buttons">
+                <a href="#library-grid" class="btn-primary">EXPLORE LIBRARY</a>
+                <a href="#" class="btn-secondary">LATEST REVIEWS</a>
+            </div>
+        </div>
+
+        <div class="hero-right">
+            <div class="book-6d-wrapper">
+                <div class="book-glow-aura"></div>
+                <div class="book-6d">
+                    <div class="page-6d left-side"></div>
+                    <div class="page-6d right-side">
+                        <div id="quote-box">
+                            <i class="fas fa-quote-left"></i>
+                            <p id="dynamic-quote">বই পড়ার মতো আনন্দ আর কিছুতে নেই।</p>
+                            <span id="dynamic-author">- প্রমথ চৌধুরী</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div id="request-box" class="top-interaction-area">
+        <div class="review-request-box">
+            <p>Which book you want me to review next?</p>
+            <div class="request-input-group">
+                <input type="text" id="request-book-name" placeholder="বইয়ের নাম...">
+                <input type="text" id="request-author-name" placeholder="লেখকের নাম...">
+                <button id="submit-req-btn" onclick="submitReviewRequest()">SUBMIT REQUEST</button>
+            </div>
+            <p id="request-status" class="status-msg"></p>
+        </div>
+    </div>
+
+    <div class="ml-cat-bar">
+        <button onclick="filterCategory('Motivational')">MOTIVATIONAL</button>
+        <button onclick="filterCategory('Fiction')">FICTION</button>
+        <button onclick="filterCategory('Science')">SCIENCE</button>
+        <button onclick="filterCategory('History')">HISTORY</button>
+        <button onclick="filterCategory('Horror')">HORROR</button>
+        <button onclick="filterCategory('Islamic')">ISLAMIC</button>
+        <button onclick="filterCategory('Coding')">CODING</button>
+    </div>
+
+    <main id="library-grid" class="grid-container">
+        <div class="section-title">
+            <h2 id="current-cat-name">Trending Books</h2>
+            <div class="line"></div>
+        </div>
+        <div id="book-grid" class="movie-style-grid"></div>
+        
+        <div class="pagination-area">
+            <button id="prev-btn" onclick="changePage(-1)"><i class="fas fa-arrow-left"></i> Previous</button>
+            <span id="page-num">Page 1</span>
+            <button id="next-btn" onclick="changePage(1)">Next <i class="fas fa-arrow-right"></i></button>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
